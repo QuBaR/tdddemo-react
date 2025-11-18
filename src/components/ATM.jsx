@@ -1,57 +1,84 @@
 import React, { useState } from 'react'
 
 /**
- * STEG 2: Ta ut pengar
+ * STEG 2: REFAKTORERAD VERSION
  *
- * MINSTA MÖJLIGA KOD för att få testerna gröna
+ * Förbättringar:
+ * - Tydligare funktionsnamn
+ * - Bättre kommentarer
+ * - Enklare att läsa
  *
- * Ny funktionalitet:
- * - Input-fält för belopp
- * - Knapp för uttag
- * - Validering av belopp
- * - Uppdatering av saldo
+ * Observera: Testerna är SAMMA - de skyddar oss när vi refaktorerar!
  */
 function ATM() {
   const [balance, setBalance] = useState(1000)
-  const [amount, setAmount] = useState('')
-  const [error, setError] = useState('')
+  const [inputAmount, setInputAmount] = useState('')
+  const [errorMessage, setErrorMessage] = useState('')
 
-  const handleWithdraw = () => {
-    const withdrawAmount = Number(amount)
+  const validateAndWithdraw = () => {
+    const amountToWithdraw = Number(inputAmount)
 
-    // Validering: Kontrollera ogiltigt belopp
-    if (withdrawAmount <= 0) {
-      setError('Ogiltigt belopp')
+    // Rensa tidigare fel
+    setErrorMessage('')
+
+    // Validering 1: Är beloppet positivt?
+    if (amountToWithdraw <= 0) {
+      setErrorMessage('Ogiltigt belopp')
       return
     }
 
-    // Validering: Kontrollera om saldo räcker
-    if (withdrawAmount > balance) {
-      setError('Otillräckligt saldo')
+    // Validering 2: Räcker saldot?
+    if (amountToWithdraw > balance) {
+      setErrorMessage('Otillräckligt saldo')
       return
     }
 
-    // Uppdatera saldo
-    setBalance(balance - withdrawAmount)
-    setAmount('')
-    setError('')
+    // Allt OK - genomför uttag
+    const newBalance = balance - amountToWithdraw
+    setBalance(newBalance)
+    setInputAmount('')
   }
 
   return (
-    <div>
+    <div style={{ padding: '20px' }}>
       <h2>Bankomat</h2>
-      <p>Saldo: {balance} kr</p>
 
-      <input
-        type="number"
-        placeholder="Belopp"
-        value={amount}
-        onChange={(e) => setAmount(e.target.value)}
-      />
+      <div style={{ margin: '20px 0' }}>
+        <p style={{ fontSize: '24px', fontWeight: 'bold' }}>
+          Saldo: {balance} kr
+        </p>
+      </div>
 
-      <button onClick={handleWithdraw}>Ta ut</button>
+      <div style={{ marginBottom: '10px' }}>
+        <input
+          type="number"
+          placeholder="Belopp"
+          value={inputAmount}
+          onChange={(e) => setInputAmount(e.target.value)}
+          style={{
+            padding: '10px',
+            fontSize: '16px',
+            width: '200px'
+          }}
+        />
+      </div>
 
-      {error && <p>{error}</p>}
+      <button
+        onClick={validateAndWithdraw}
+        style={{
+          padding: '10px 20px',
+          fontSize: '16px',
+          cursor: 'pointer'
+        }}
+      >
+        Ta ut
+      </button>
+
+      {errorMessage && (
+        <p style={{ color: 'red', marginTop: '10px' }}>
+          {errorMessage}
+        </p>
+      )}
     </div>
   )
 }
