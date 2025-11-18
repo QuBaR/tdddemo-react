@@ -19,6 +19,26 @@ Detta projekt är designat för att lära ut Test-Driven Development (TDD) på e
 npm install
 ```
 
+### 🌳 Använd Git Branches (Rekommenderat!)
+
+Detta projekt använder branches för att visa TDD-progressionen:
+
+```bash
+# Börja med steg-1
+git checkout steg-1
+
+# Kör testerna
+npm test -- --run
+# ✅ 1 test grönt, ❌ 5 röda
+
+# Gå till nästa steg
+git checkout steg-2
+npm test -- --run
+# ✅ 4 tester gröna!
+```
+
+**Se fullständig guide:** [README-BRANCHES.md](README-BRANCHES.md)
+
 ### Kör applikationen
 
 ```bash
@@ -63,7 +83,11 @@ Projektet är uppdelat i **4 steg**, där varje steg introducerar ny funktionali
 
 ## 📖 Guidedokumentation
 
-Se [TDD-GUIDE.md](TDD-GUIDE.md) för en komplett steg-för-steg guide.
+- **[README-BRANCHES.md](README-BRANCHES.md)** - Snabbguide för git branches
+- **[BRANCH-GUIDE.md](BRANCH-GUIDE.md)** - Fullständig guide för classroom demonstration
+- **[TDD-GUIDE.md](TDD-GUIDE.md)** - Komplett TDD steg-för-steg guide
+- **[LARARE-INSTRUKTIONER.md](LARARE-INSTRUKTIONER.md)** - För lärare
+- **[SNABBSTART.md](SNABBSTART.md)** - För studenter
 
 ## 📁 Projektstruktur
 
