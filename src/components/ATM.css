@@ -1,0 +1,158 @@
+.atm-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.atm-title {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.balance-display {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.balance-label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.balance-amount {
+  display: block;
+  font-size: 32px;
+  font-weight: bold;
+  color: #2c5f2d;
+}
+
+.transaction-form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.amount-input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+}
+
+.amount-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-withdraw {
+  background: #f44336;
+  color: white;
+}
+
+.btn-withdraw:hover {
+  background: #da190b;
+}
+
+.btn-deposit {
+  background: #4CAF50;
+  color: white;
+}
+
+.btn-deposit:hover {
+  background: #45a049;
+}
+
+.error-message {
+  color: #f44336;
+  margin-top: 10px;
+  padding: 10px;
+  background: #ffebee;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.transaction-history {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.transaction-history h3 {
+  margin-top: 0;
+  color: #333;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  border-left: 4px solid;
+}
+
+.transaction-item.withdraw {
+  background: #ffebee;
+  border-left-color: #f44336;
+}
+
+.transaction-item.deposit {
+  background: #e8f5e9;
+  border-left-color: #4CAF50;
+}
+
+.transaction-type {
+  font-weight: 500;
+  color: #333;
+}
+
+.transaction-amount {
+  font-weight: bold;
+}
