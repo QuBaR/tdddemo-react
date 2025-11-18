@@ -17,11 +17,31 @@ npm install
 
 **OBS:** Se till att alla studenter har Node.js installerat (version 18 eller senare).
 
-### 2. Testa att allt fungerar
+### 2. Förstå Git Branches (VIKTIGT!)
+
+Detta projekt använder git branches för att visa TDD-progressionen:
 
 ```bash
-# Kör applikationen
-npm run dev
+# Se alla branches
+git branch -a
+
+# Du ska se:
+# * master (startpunkt)
+#   steg-1 (1 test grönt)
+#   steg-2 (4 tester gröna)
+#   steg-2-refactored (refaktorerad)
+#   steg-3 (5 tester gröna)
+#   steg-4 (6 tester gröna - alla!)
+#   steg-final (polerad lösning)
+```
+
+**För detaljerad branch-guide, se:** `BRANCH-GUIDE.md`
+
+### 3. Testa att allt fungerar
+
+```bash
+# Byt till steg-1 för att börja
+git checkout steg-1
 
 # Kör testerna
 npm test -- --run
@@ -58,7 +78,31 @@ Detta är förväntat! Det är RED-fasen i TDD.
 
 ### Del 2: Live Coding - Steg 2 (30 min)
 
-**Mål:** Implementera uttag-funktionalitet tillsammans med klassen
+**Mål:** Demonstrera TDD-cykeln med git branches
+
+**ALTERNATIV A: Använd branches (Rekommenderat!)**
+
+```bash
+# Starta från steg-1
+git checkout steg-1
+npm test -- --run
+# Visa: 1 test grönt, 5 röda
+
+# Byt till steg-2
+git checkout steg-2
+npm test -- --run
+# Visa: 4 tester gröna!
+
+# Visa koden
+code src/components/ATM.jsx
+```
+
+**Fördelar:**
+- Snabbt och enkelt
+- Inga stavfel under demo
+- Fokus på koncepten, inte syntax
+
+**ALTERNATIV B: Live coding (traditionellt)**
 
 **Process:**
 
@@ -144,7 +188,20 @@ Detta är förväntat! Det är RED-fasen i TDD.
    - Kör testerna: **Alla Steg 2 tester är nu gröna!** 🎉
 
 3. **REFACTOR - Förbättra koden** (5 min)
-   - Visa `src/components/ATM-steg2-refactored.jsx`
+
+   **Med branches:**
+   ```bash
+   # Byt till refaktorerad version
+   git checkout steg-2-refactored
+   npm test -- --run
+   # Visa: Fortfarande 4 tester gröna!
+
+   # Jämför kod
+   git diff steg-2 steg-2-refactored -- src/components/ATM.jsx
+   ```
+
+   **Eller visa fil:**
+   - Öppna `src/components/ATM-steg2-refactored.jsx`
    - Diskutera förbättringar:
      - Bättre variabelnamn
      - Separata funktioner
@@ -168,7 +225,14 @@ Detta är förväntat! Det är RED-fasen i TDD.
 - Cirkulera i klassrummet
 - Hjälp studenter som kör fast
 - Tipsa: "Titta på handleWithdraw - det är väldigt likt!"
-- När de flesta är klara, visa lösningen: `src/components/ATM-steg3.jsx`
+- När de flesta är klara, visa lösningen:
+  ```bash
+  # Visa lösning med branch
+  git checkout steg-3
+  code src/components/ATM.jsx
+  npm test -- --run
+  ```
+  Eller öppna: `src/components/ATM-steg3.jsx`
 
 ### Paus (10 min)
 
@@ -178,14 +242,26 @@ Detta är förväntat! Det är RED-fasen i TDD.
 
 **För snabbare studenter:**
 - Implementera Steg 4 själva
-- Lösning finns i `src/components/ATM-steg4.jsx`
+- Lösning:
+  ```bash
+  git checkout steg-4
+  code src/components/ATM.jsx
+  npm test -- --run
+  ```
+  Eller fil: `src/components/ATM-steg4.jsx`
 
 **För långsammare studenter:**
 - Fortsätt arbeta med Steg 3
 - Eller gå igenom refaktorering av Steg 2-3
 
 **Avancerat (om tid finns):**
-- Visa `src/components/ATM-final.jsx` - färdig lösning
+- Visa färdig lösning:
+  ```bash
+  git checkout steg-final
+  npm run dev
+  code src/components/ATM.jsx
+  ```
+  Eller fil: `src/components/ATM-final.jsx`
 - Diskutera:
   - Återanvändning av kod
   - Separation of concerns
@@ -247,6 +323,24 @@ npm test -- --run
 
 ## Snabbreferens - Kommandon
 
+### Git Branches (Rekommenderat!)
+```bash
+# Se alla branches
+git branch
+
+# Byt till ett steg
+git checkout steg-1
+git checkout steg-2
+git checkout steg-2-refactored
+git checkout steg-3
+git checkout steg-4
+git checkout steg-final
+
+# Jämför två steg
+git diff steg-2 steg-2-refactored -- src/components/ATM.jsx
+```
+
+### Tester och App
 ```bash
 # Installation
 npm install
@@ -262,7 +356,10 @@ npm test
 
 # Kör tester med UI
 npm run test:ui
+```
 
+### Alternativ: Kopiera lösningsfiler (om du inte använder branches)
+```bash
 # Kopiera en lösning till ATM.jsx
 cp src/components/ATM-steg2.jsx src/components/ATM.jsx
 ```
