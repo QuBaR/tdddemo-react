@@ -109,25 +109,28 @@ All tests use React Testing Library patterns:
 
 ### File Purpose
 
-**In `master` branch (reference solutions):**
-- **ATM.jsx** - Minimal starting point (Steg 1)
-- **ATM-steg2.jsx** - Reference solution for Step 2 (withdraw)
-- **ATM-steg2-refactored.jsx** - Refactored Step 2
-- **ATM-steg3.jsx** - Reference solution for Step 3 (deposit)
-- **ATM-steg4.jsx** - Reference solution for Step 4 (transaction history)
-- **ATM-final.jsx** - Complete polished solution
-- **ATM.test.jsx** - Complete test suite (demonstrates TDD)
-- **ATM.css** - Styling for final version
+**All branches have a clean structure:**
+- **`master`** - Minimal starting point (Steg 1)
+  - `ATM.jsx` - Minimal implementation (only displays balance)
+  - `ATM.test.jsx` - Complete test suite (all tests, most are RED)
 
-**In step branches (`steg-1` through `steg-final`):**
-- Each branch contains only `ATM.jsx` and `ATM.test.jsx` (plus `ATM.css` in `steg-final`)
-- No duplicate reference files - cleaner structure
-- Each `ATM.jsx` has the implementation for that specific step
+- **`steg-1` through `steg-4`** - Progressive implementations
+  - `ATM.jsx` - Implementation for that specific step
+  - `ATM.test.jsx` - Complete test suite (more tests become GREEN)
 
-**Documentation:**
+- **`steg-final`** - Polished final solution
+  - `ATM.jsx` - Polished implementation with best practices
+  - `ATM.test.jsx` - Complete test suite (all tests GREEN)
+  - `ATM.css` - Styling (only in this branch)
+
+**No duplicate reference files** - each branch is self-contained and clean.
+
+**Documentation (in all branches):**
 - **TDD-GUIDE.md** - Complete pedagogical guide in Swedish
 - **README.md** - Project documentation and quick start
 - **BRANCH-GUIDE.md** - Guide for using git branches in classroom
+- **LARARE-INSTRUKTIONER.md** - Teacher instructions
+- **README-BRANCHES.md** - Quick reference for branches
 
 ## Important Implementation Notes
 
