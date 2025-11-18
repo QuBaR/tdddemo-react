@@ -5,7 +5,17 @@
       "Bash(npm create:*)",
       "Bash(npm install)",
       "Bash(npm test:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout:*)",
+      "Bash(cp:*)",
+      "Bash(for branch in steg-1 steg-2 steg-2-refactored steg-3 steg-4 steg-final)",
+      "Bash(do echo \"=== Testing $branch ===\")",
+      "Bash(done)",
+      "Bash(git rm:*)",
+      "Bash(for branch in master steg-1 steg-2 steg-2-refactored steg-3 steg-4 steg-final)",
+      "Bash(do echo \"\")",
+      "Bash(echo:*)"
     ],
     "deny": [],
     "ask": []
