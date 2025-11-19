@@ -58,11 +58,6 @@ src/
 ├── components/
 │   ├── ATM.jsx                    # Current implementation (starts at Step 1)
 │   ├── ATM.test.jsx               # All tests (written first - TDD approach)
-│   ├── ATM-steg2.jsx              # Solution for Step 2 (withdraw money)
-│   ├── ATM-steg2-refactored.jsx   # Refactored Step 2
-│   ├── ATM-steg3.jsx              # Solution for Step 3 (deposit money)
-│   ├── ATM-steg4.jsx              # Solution for Step 4 (transaction history)
-│   ├── ATM-final.jsx              # Complete polished solution
 │   └── ATM.css                    # Styles for final version
 ├── test/
 │   └── setup.js                   # Vitest test setup
